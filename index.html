@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Program Intake Form</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background:#f7f7f7;
+  padding:20px;
+}
+form {
+  max-width:900px;
+  margin:auto;
+  background:#fff;
+  padding:30px;
+  border-radius:8px;
+}
+h2 {
+  margin-top:40px;
+  border-bottom:1px solid #ddd;
+  padding-bottom:5px;
+}
+label {
+  display:block;
+  margin-top:15px;
+  font-weight:600;
+}
+input, select, textarea {
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+}
+.checkbox-group label,
+.radio-group label {
+  font-weight:normal;
+  display:block;
+}
+.hidden {
+  display:none;
+}
+button {
+  margin-top:30px;
+  padding:14px;
+  width:100%;
+  background:#000;
+  color:#fff;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+}
+.success {
+  margin-top:20px;
+  color:green;
+  font-weight:bold;
+  display:none;
+}
+small {
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<form id="intakeForm">
+
+<h2>Section 1 — Package & Company Info</h2>
+
+<label>Package Selected *</label>
+<select required>
+  <option value="">Select</option>
+  <option>Starter</option>
+  <option>Pro</option>
+  <option>Elite</option>
+  <option>Not sure — recommend</option>
+</select>
+
+<label>Company Name *</label>
+<input type="text" required>
+
+<label>Primary Contact Name *</label>
+<input type="text" required>
+
+<label>Title / Department</label>
+<input type="text">
+
+<label>Email *</label>
+<input type="email" required>
+
+<label>Phone</label>
+<input type="tel">
+
+<label>Work Model *</label>
+<div class="radio-group">
+  <label><input type="radio" name="workModel" required> On-site</label>
+  <label><input type="radio" name="workModel"> Hybrid</label>
+  <label><input type="radio" name="workModel"> Remote</label>
+</div>
+
+<label>Program Location(s)</label>
+<input type="text">
+
+<h2>Section 2 — Goals & Success</h2>
+
+<label>Top Program Goals (select up to 2) *</label>
+<small>Please select up to two</small>
+<div class="checkbox-group" id="goalLimit">
+  <label><input type="checkbox"> Employee engagement & morale</label>
+  <label><input type="checkbox"> Fitness/energy improvement</label>
+  <label><input type="checkbox"> Stress reduction</label>
+  <label><input type="checkbox"> Team building</label>
+  <label><input type="checkbox"> Mobility/posture</label>
+  <label><input type="checkbox"> Healthy habits</label>
+</div>
+
+<h2>Section 3 — Participation & Volume</h2>
+
+<label>Estimated # of employees *</label>
+<select required>
+  <option value="">Select</option>
+  <option>Under 25</option>
+  <option>25–50</option>
+  <option>51–100</option>
+  <option>101–250</option>
+  <option>250+</option>
+</select>
+
+<label>Preferred session length *</label>
+<div class="radio-group">
+  <label><input type="radio" name="length" required> 30 minutes</label>
+  <label><input type="radio" name="length"> 45 minutes</label>
+  <label><input type="radio" name="length"> 60 minutes</label>
+</div>
+
+<h2>Section 4 — Delivery Format</h2>
+
+<label>Program Format *</label>
+<div class="radio-group">
+  <label><input type="radio" name="format" value="onsite" required> On-site only</label>
+  <label><input type="radio" name="format" value="virtual"> Virtual only</label>
+  <label><input type="radio" name="format" value="hybrid"> Hybrid</label>
+</div>
+
+<div id="timezoneBox" class="hidden">
+  <label>Time Zone</label>
+  <input type="text">
+</div>
+
+<label>When would you like to begin? *</label>
+<select id="startTiming" required>
+  <option value="">Select</option>
+  <option>Within 2 weeks</option>
+  <option>Within 30 days</option>
+  <option>Next quarter</option>
+  <option value="date">Specific date</option>
+</select>
+
+<div id="dateBox" class="hidden">
+  <label>Start Date</label>
+  <input type="date">
+</div>
+
+<h2>Section 5 — Services</h2>
+
+<label>Services Included *</label>
+<div class="checkbox-group" id="serviceCheck">
+  <label><input type="checkbox"> Circuit Fitness Sessions</label>
+  <label><input type="checkbox"> Mobility / Recovery Circuit</label>
+  <label><input type="checkbox" value="workshop"> Wellness workshops</label>
+  <label><input type="checkbox"> Nutrition workshop</label>
+</div>
+
+<div id="workshopBox" class="hidden">
+  <label>Workshop Length</label>
+  <div class="radio-group">
+    <label><input type="radio" name="workshopLen"> 30 min</label>
+    <label><input type="radio" name="workshopLen"> 45 min</label>
+    <label><input type="radio" name="workshopLen"> 60 min</label>
+  </div>
+</div>
+
+<h2>Final Notes</h2>
+<label>Anything else?</label>
+<textarea rows="4"></textarea>
+
+<button type="submit">Get Started</button>
+
+<div class="success" id="successMsg">
+Thanks — we received your submission. We’ll follow up shortly.
+</div>
+
+</form>
+
+<script>
+// Limit goals to 2
+document.querySelectorAll('#goalLimit input').forEach(box=>{
+  box.addEventListener('change',()=>{
+    const checked = document.querySelectorAll('#goalLimit input:checked');
+    if(checked.length>2){
+      box.checked=false;
+      alert('Please select up to two goals.');
+    }
+  });
+});
+
+// Format conditional
+document.querySelectorAll('input[name="format"]').forEach(radio=>{
+  radio.addEventListener('change',()=>{
+    const val = radio.value;
+    document.getElementById('timezoneBox').style.display =
+      (val==='virtual' || val==='hybrid') ? 'block':'none';
+  });
+});
+
+// Start date conditional
+document.getElementById('startTiming').addEventListener('change',e=>{
+  document.getElementById('dateBox').style.display =
+    e.target.value==='date' ? 'block':'none';
+});
+
+// Workshop conditional
+document.querySelectorAll('#serviceCheck input').forEach(box=>{
+  box.addEventListener('change',()=>{
+    const hasWorkshop = [...document.querySelectorAll('#serviceCheck input')]
+      .some(b=>b.checked && b.value==='workshop');
+    document.getElementById('workshopBox').style.display =
+      hasWorkshop ? 'block':'none';
+  });
+});
+
+// Submit
+document.getElementById('intakeForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('successMsg').style.display='block';
+  e.target.reset();
+});
+</script>
+
+</body>
+</html>
